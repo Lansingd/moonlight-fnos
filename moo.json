@@ -1,0 +1,43 @@
+{
+  "schema_version": "moo",
+  "source_info": {
+    "name": "Moonlight for fnOS",
+    "author": "Lansingd",
+    "homepage": "https://github.com/Lansingd/moonlight-fnos"
+  },
+  "apps": {
+    "moonlight-fnos": {
+      "display_name": "Moonlight for fnOS",
+      "desc": "在 x86-64 飞牛 NAS 上安装和管理 Moonlight 原版或 V+。Weston 直接将串流画面从 NAS 的 HDMI 接口输出到电视，无需安装 Linux 桌面环境。1.2.0 为预览版，HDMI 会话控制需要 root 权限。",
+      "platform": [
+        "x86"
+      ],
+      "icon_url": "https://raw.githubusercontent.com/Lansingd/moonlight-fnos/main/ICON_256.PNG",
+      "preview_urls": [
+        "https://raw.githubusercontent.com/Lansingd/moonlight-fnos/main/docs/store-preview.png"
+      ],
+      "readme_url": "https://raw.githubusercontent.com/Lansingd/moonlight-fnos/main/README.md",
+      "bug_report_url": "https://github.com/Lansingd/moonlight-fnos/issues",
+      "categories": [
+        "游戏"
+      ],
+      "homepage": "https://github.com/Lansingd/moonlight-fnos",
+      "maintainer": "Lansingd",
+      "license": "MIT",
+      "app_type": "native",
+      "install_type": "root",
+      "releases": {
+        "1.2.0": {
+          "changelog": "x86-64 公开预览版。支持安装、更新和卸载 Moonlight 原版或 V+，并控制 Weston HDMI 会话。",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/Lansingd/moonlight-fnos/releases/download/v1.2.0/moonlight-fnos-1.2.0-x86.fpk",
+              "sha256": "46bbe16526a764da218fd814a2451dd0d98f491d16c3388533cf9be9e7adfd63",
+              "size": 27189
+            }
+          }
+        }
+      }
+    }
+  }
+}

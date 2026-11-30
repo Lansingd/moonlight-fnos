@@ -17,6 +17,10 @@
 
 首个公开版本是预览版。是否能启动、硬解、输出 HDMI 音频及可用的分辨率和刷新率取决于显卡、Linux 驱动、Weston 和电视。应用检测缺失的基础组件。系统组件由设备管理员准备。使用现有 seatd 服务时，应用账户需要能访问其 socket。
 
+### 第三方应用商店
+
+在 **FnDepot** 或 **Moo** 的应用源管理中添加本仓库，然后搜索 **Moonlight for fnOS**。应用源提供 x86-64 预览版，HDMI 会话控制需要 root 权限。
+
 ### 安装和使用
 
 1. 从 [Releases](../../releases) 下载 `moonlight-fnos-1.2.0-x86.fpk` 和对应的 SHA-256 校验文件。
@@ -44,6 +48,10 @@ Connect an x86-64 fnOS NAS to a TV and start, restart, or stop the Moonlight HDM
 | Downloads | curl and network access to GitHub's API and release assets |
 
 The first public build is a preview. Startup, hardware decoding, HDMI audio, resolution, and refresh rate depend on the GPU, Linux drivers, Weston, and the display. The panel reports missing host components. Install those components through your host's normal administration process. If your existing seatd service is running, the app's service account needs access to its socket.
+
+### Third-party stores
+
+Add this repository in the application source settings of **FnDepot** or **Moo**, then search for **Moonlight for fnOS**. The source carries the x86-64 preview, which requires root privileges for HDMI session control.
 
 ### Install and use
 
