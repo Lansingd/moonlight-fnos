@@ -18,7 +18,7 @@ Weston 直接通过 NAS 的 HDMI 接口把画面送到电视。电视的 HDMI �
 
 ### 快速开始
 
-1. 安装 x86-64 预览版 FPK。可以在飞牛「应用中心 → 手动安装」上传 FPK，也可以在 **FnDepot** 或 **Moo** 添加本仓库为应用源，再搜索 **Moonlight for fnOS**。 [下载 FPK 和校验文件](https://github.com/Lansingd/moonlight-fnos/releases)
+1. 安装 x86-64 预览版 FPK。可以在飞牛「应用中心 → 手动安装」上传 FPK。 [下载 FPK 和校验文件](https://github.com/Lansingd/moonlight-fnos/releases)
 2. 用飞牛管理员账号打开应用，在「版本管理」选择原版或 V+，点击「安装最新版」。
 3. 用 HDMI 把 NAS 接到电视，切到对应输入。回到飞牛网页点「启动」，然后在电视显示的 Moonlight 界面与运行 Sunshine 的电脑配对。
 
