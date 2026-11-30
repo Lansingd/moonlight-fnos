@@ -4,7 +4,7 @@
 
 ## 简体中文
 
-把 x86-64 飞牛 NAS 接到电视，通过飞牛桌面启动、重启或关闭 Moonlight HDMI 会话。支持安装 Moonlight 原版和 Moonlight V+，按当前发行版查询 GitHub 正式版更新，并在卸载客户端时保留配对与设置。
+把 x86-64 飞牛 NAS 接到电视，通过飞牛网页面板启动、重启或关闭 Moonlight HDMI 会话。Weston 使用 DRM/KMS，将 Moonlight 画面直接从 NAS 的 HDMI 接口输出到电视。NAS 无需另行安装 Linux 桌面环境。支持安装 Moonlight 原版和 Moonlight V+，按当前发行版查询 GitHub 正式版更新，并在卸载客户端时保留配对与设置。
 
 ### 兼容范围
 
@@ -32,7 +32,7 @@ Android TV 或 Google TV 可直接旁加载 [Moonlight Android APK](https://gith
 
 ## English
 
-Connect an x86-64 fnOS NAS to a TV and start, restart, or stop the Moonlight HDMI session from the fnOS desktop. Install either upstream Moonlight or Moonlight V+, check for stable GitHub releases from the installed edition, and retain pairing and settings when removing the client.
+Connect an x86-64 fnOS NAS to a TV and start, restart, or stop the Moonlight HDMI session from the fnOS web panel. Weston uses DRM/KMS to send Moonlight video directly from the NAS’s HDMI port to the TV. No Linux desktop environment is required. Install either upstream Moonlight or Moonlight V+, check for stable GitHub releases from the installed edition, and retain pairing and settings when removing the client.
 
 ### Compatibility
 
