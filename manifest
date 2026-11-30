@@ -1,0 +1,12 @@
+appname = moonlight-fnos
+version = 1.2.0
+display_name = "Moonlight for fnOS"
+desc = "安装、更新或卸载 Moonlight，并控制电视 HDMI 会话。"
+platform = x86
+maintainer = Lansingd
+desktop_uidir = ui
+desktop_applaunchname = moonlight-fnos.Application
+service_port = 0
+checkport = false
+disable_authorization_path = true
+source = thirdparty

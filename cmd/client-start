@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+data="$1"
+device="$2"
+read -r client <"$data/state/managed-client"
+case "$client" in
+    official-[0-9]*) edition=official; set -- --xwayland ;;
+    vplus-[0-9]*) edition=vplus; set -- ;;
+    *) exit 1 ;;
+esac
+case "$client" in *[!0-9.a-z-]*) exit 1 ;; esac
+export XDG_CONFIG_HOME="$data/profiles/$edition/config"
+export XDG_CACHE_HOME="$data/profiles/$edition/cache"
+export XDG_DATA_HOME="$data/profiles/$edition/data"
+export XDG_STATE_HOME="$data/profiles/$edition/state"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME"
+if [ ! -f "$data/weston.ini" ]; then
+    printf '[shell]\npanel-position=none\nbackground-color=0xff0f1216\n' >"$data/weston.ini"
+fi
+export SDL_AUDIODRIVER=alsa
+exec dbus-run-session -- weston -B drm --drm-device="$device" "$@" \
+    --continue-without-input --idle-time=0 --socket=moonlight-fnos --config="$data/weston.ini" \
+    --log="$data/weston.log" -- /var/apps/moonlight-fnos/cmd/client-session "$data/clients/$client/AppRun" "$edition"

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+case "$2" in
+    official) export QT_QPA_PLATFORM=xcb SDL_VIDEODRIVER=x11 ;;
+    vplus) export QT_QPA_PLATFORM=wayland SDL_VIDEODRIVER=wayland ;;
+    *) exit 2 ;;
+esac
+for library_dir in /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu; do
+    if [ -r "$library_dir/libssl.so.3" ] && [ -r "$library_dir/libcrypto.so.3" ]; then
+        export LD_PRELOAD="$library_dir/libcrypto.so.3:$library_dir/libssl.so.3"
+        break
+    fi
+done
+exec "$1"

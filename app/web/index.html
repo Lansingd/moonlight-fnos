@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moonlight 控制</title>
+  <link rel="stylesheet" href="/app/moonlight-fnos/style.css?v=1.2.0">
+  <script src="/app/moonlight-fnos/panel.js?v=1.2.0" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="screen" aria-hidden="true"><span></span></div>
+      <h1>Moonlight 控制</h1>
+    </header>
+    <section class="panel" aria-label="Moonlight HDMI 会话">
+      <div class="status-row">
+        <h2>HDMI 会话</h2>
+        <span class="pill" id="state" role="status">读取中</span>
+      </div>
+      <div class="actions">
+        <button type="button" data-action="start" disabled>启动</button>
+        <button type="button" data-action="restart" disabled>重启</button>
+        <button type="button" data-action="stop" disabled>关闭</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <p id="hdmi-dependencies" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="version-heading">
+      <div class="status-row">
+        <h2 id="version-heading">版本管理</h2>
+        <span class="pill" id="installed">读取中</span>
+      </div>
+      <div class="version-row" id="update-row" hidden>
+        <span id="release-status" role="status"></span>
+        <button type="button" data-action="check" disabled>检查更新</button>
+        <button type="button" data-action="update" hidden disabled>安装更新</button>
+      </div>
+      <div class="install-row">
+        <select id="edition" aria-label="发行版本" disabled>
+          <option value="official">Moonlight 原版</option>
+          <option value="vplus">Moonlight V+</option>
+        </select>
+        <button type="button" data-action="install" disabled>安装最新版</button>
+        <button type="button" data-action="uninstall" hidden disabled>卸载</button>
+      </div>
+      <p id="package-feedback" role="status"></p>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirm-text">
+    <form method="dialog">
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button value="cancel" autofocus>取消</button>
+        <button value="continue">继续</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

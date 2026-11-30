@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+
+unit=moonlight-fnos-panel.service
+installed=/var/apps/moonlight-fnos
+ctl=/usr/bin/systemctl
+
+case "${1:-status}" in
+  start)
+    if "$ctl" is-active --quiet "$unit"; then exit 0; fi
+    /usr/bin/systemd-run --quiet --unit="$unit" --collect --service-type=exec \
+      --property=RuntimeDirectory=moonlight-fnos \
+      --property=RuntimeDirectoryMode=0750 \
+      --property=NoNewPrivileges=yes \
+      --property=TimeoutStopSec=10 \
+      /usr/bin/python3 -I -B "$installed/cmd/moonlight_bridge.py"
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+      if "$0" status; then exit 0; fi
+      sleep 0.25
+    done
+    exit 1
+    ;;
+  stop)
+    if "$ctl" is-active --quiet "$unit"; then "$ctl" stop "$unit"; fi
+    "$installed/cmd/hdmi" stop
+    ;;
+  status)
+    "$ctl" is-active --quiet "$unit" &&
+      [ -S "$installed/target/app.sock" ]
+    ;;
+  install_init|install_callback|upgrade_init|upgrade_callback|uninstall_init|uninstall_callback|config_init|config_callback)
+    exit 0
+    ;;
+  *)
+    exit 2
+    ;;
+esac

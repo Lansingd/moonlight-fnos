@@ -1,0 +1,17 @@
+{
+  ".url": {
+    "moonlight-fnos.Application": {
+      "title": "Moonlight 控制",
+      "desc": "管理电视上的 Moonlight",
+      "icon": "images/icon.png",
+      "type": "iframe",
+      "gatewayPrefix": "/app/moonlight-fnos",
+      "gatewaySocket": "app.sock",
+      "url": "/app/moonlight-fnos/",
+      "width": 744,
+      "height": 610,
+      "allUsers": false,
+      "control": {"accessPerm": "readonly", "portPerm": "hidden", "pathPerm": "hidden", "fullUrlPerm": "hidden"}
+    }
+  }
+}

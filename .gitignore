@@ -1,0 +1,3 @@
+*.fpk
+*.fpk.sha256
+__pycache__/

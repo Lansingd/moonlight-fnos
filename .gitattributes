@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+cmd/main text eol=lf
+cmd/hdmi text eol=lf
+cmd/client-start text eol=lf
+cmd/client-session text eol=lf
+*.py text eol=lf
+*.PNG binary
+*.png binary

@@ -1,0 +1,74 @@
+#!/bin/sh
+set -eu
+
+installed=/var/apps/moonlight-fnos
+data="$installed/var/client"
+runtime=/run/moonlight-fnos-hdmi
+account=moonlight-fnos
+session=moonlight-fnos-client.service
+seat=moonlight-fnos-seat.service
+console=/sys/class/tty/tty0/active
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+stop() {
+    systemctl stop "$session" 2>/dev/null || ! systemctl is-active --quiet "$session"
+    systemctl stop "$seat" 2>/dev/null || ! systemctl is-active --quiet "$seat"
+    if [ -f "$runtime/vt" ]; then
+        read -r selected previous <"$runtime/vt"
+        if [ "$(cat "$console")" = "tty$selected" ]; then chvt "$previous"; fi
+        rm -f -- "$runtime/vt"
+    fi
+}
+
+if [ "$1" = stop ]; then stop; exit; fi
+[ "$1" = start ] || exit 2
+systemctl is-active --quiet "$session" && exit 0
+
+install -d -m 0755 "$runtime"
+install -d -m 0700 -o "$account" -g "$account" "$runtime/session"
+stop
+
+selected=''
+current="$(cat "$console")"
+for candidate in 8 9 10 11 12; do
+    if [ -c "/dev/tty$candidate" ] && [ "tty$candidate" != "$current" ] &&
+        ! fuser "/dev/tty$candidate" >/dev/null 2>&1; then
+        selected="$candidate"
+        break
+    fi
+done
+if [ -z "$selected" ]; then echo 'No free virtual terminal (VT8–VT12)'; exit 1; fi
+
+device=''
+for connector in /sys/class/drm/card*-HDMI-A-*/status /sys/class/drm/card*-DP-*/status; do
+    if [ -r "$connector" ] && [ "$(cat "$connector")" = connected ]; then
+        device="${connector#/sys/class/drm/}"
+        device="${device%%-*}"
+        break
+    fi
+done
+if [ -z "$device" ]; then echo 'No connected HDMI or DisplayPort connector'; exit 1; fi
+
+groups=''
+for candidate in video render audio input _seatd seatd; do
+    if getent group "$candidate" >/dev/null; then groups="$groups $candidate"; fi
+done
+trap 'stop' EXIT
+if [ ! -S /run/seatd.sock ]; then
+    seatd_path="$(command -v seatd)"
+    systemd-run --quiet --unit="$seat" --collect --service-type=exec \
+        --property=TimeoutStartSec=5 "$seatd_path" -l info -u "$account"
+    for attempt in 1 2 3 4 5 6 7 8; do
+        if [ -S /run/seatd.sock ]; then break; fi
+        sleep 0.25
+    done
+fi
+test -S /run/seatd.sock
+printf '%s %s\n' "$selected" "${current#tty}" >"$runtime/vt"
+chvt "$selected"
+systemd-run --quiet --unit="$session" --collect --service-type=exec --uid="$account" \
+    --property="SupplementaryGroups=$groups" --property=NoNewPrivileges=yes \
+    --property=LimitCORE=0 --property=TimeoutStartSec=10 --working-directory="$data" \
+    --setenv="XDG_RUNTIME_DIR=$runtime/session" --setenv=LIBSEAT_BACKEND=seatd \
+    --setenv=SEATD_SOCK=/run/seatd.sock "$installed/cmd/client-start" "$data" "$device"
+trap - EXIT
