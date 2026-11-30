@@ -1,77 +1,73 @@
 # Moonlight for fnOS
 
-[English](#english) · [简体中文](#简体中文)
+[简体中文](#简体中文) · [English](#english)
 
 ## 简体中文
 
-把 x86-64 飞牛 NAS 接到电视，通过飞牛网页面板启动、重启或关闭 Moonlight HDMI 会话。Weston 使用 DRM/KMS，将 Moonlight 画面直接从 NAS 的 HDMI 接口输出到电视。NAS 无需另行安装 Linux 桌面环境。支持安装 Moonlight 原版和 Moonlight V+，按当前发行版查询 GitHub 正式版更新，并在卸载客户端时保留配对与设置。
+**用飞牛 NAS 给电视串流游戏。** 如果电视的网络或解码性能拖慢了串流，就把这两项工作交给 NAS。更快的有线连接可以跑更高的串流码率，更快的硬件解码可以缩短解码延迟。
 
-### 兼容范围
+`游戏电脑（Sunshine） → 局域网 → 飞牛 NAS（Moonlight 接收并解码） → HDMI → 电视`
 
-| 项目 | 要求 |
-| --- | --- |
-| 系统 | x86-64 fnOS、systemd、Python 3.11 和飞牛应用网关 |
-| 显示 | 可用的 DRM/KMS 显卡、连接至 NAS 的 HDMI 或 DisplayPort、空闲 Linux VT |
-| HDMI 会话 | Weston、seatd、dbus-run-session、chvt 和 fuser。原版还需要 Xwayland |
-| 下载 | curl 和访问 GitHub API、GitHub Release 资产的网络 |
+Weston 直接通过 NAS 的 HDMI 接口把画面送到电视。电视的 HDMI 输入支持游戏模式时，还可以减少显示端的输入延迟。
 
-首个公开版本是预览版。是否能启动、硬解、输出 HDMI 音频及可用的分辨率和刷新率取决于显卡、Linux 驱动、Weston 和电视。应用检测缺失的基础组件。系统组件由设备管理员准备。使用现有 seatd 服务时，应用账户需要能访问其 socket。
+### 网页上一键安装和控制
 
-### 第三方应用商店
+以前手动搭建这套方案，往往要先装 Linux 桌面环境、再配置 Moonlight，开关还得去电视前操作或敲命令。现在装好 FPK、备齐系统组件后，打开飞牛网页面板，就能安装 **Moonlight 原版**或 **Moonlight V+**，并一键**启动、重启或关闭**。Weston 会按需启动，NAS 无需安装 Linux 桌面环境。
 
-在 **FnDepot** 或 **Moo** 的应用源管理中添加本仓库，然后搜索 **Moonlight for fnOS**。应用源提供 x86-64 预览版，HDMI 会话控制需要 root 权限。
+![飞牛网页面板上的 HDMI 会话和 Moonlight 版本管理](docs/store-preview.png)
 
-### 安装和使用
+### 快速开始
 
-1. 从 [Releases](../../releases) 下载 `moonlight-fnos-1.2.0-x86.fpk` 和对应的 SHA-256 校验文件。
-2. 在飞牛应用中心选择「手动安装」，安装 FPK。
-3. 以管理员身份从飞牛桌面打开 **Moonlight for fnOS**。在「版本管理」选择原版或 V+，再点击「安装最新版」。
-4. 连接电视，点击「启动」，在电视端与 Sunshine 主机配对。
+1. 安装 x86-64 预览版 FPK。可以在飞牛「应用中心 → 手动安装」上传 FPK，也可以在 **FnDepot** 或 **Moo** 添加本仓库为应用源，再搜索 **Moonlight for fnOS**。 [下载 FPK 和校验文件](https://github.com/Lansingd/moonlight-fnos/releases)
+2. 用飞牛管理员账号打开应用，在「版本管理」选择原版或 V+，点击「安装最新版」。
+3. 用 HDMI 把 NAS 接到电视，切到对应输入。回到飞牛网页点「启动」，然后在电视显示的 Moonlight 界面与运行 Sunshine 的电脑配对。
 
-两个发行版使用独立的配置目录。安装更新时，正在运行的会话会重启。应用会先下载、校验并解包新版本，再切换运行文件。卸载客户端可保留应用中的配对数据。卸载整个 FPK 前，请按飞牛的卸载提示备份应用数据。
+面板按已安装的发行版检查更新，安装前会校验下载的文件。卸载 Moonlight 客户端会保留配对和设置。
 
-遇到 HDMI 问题，可查看应用的数据目录中的 `client/weston.log` 和 NAS 上的 `journalctl -u moonlight-fnos-client.service`。在设备上配置 Weston 时，可编辑应用数据目录中的 `client/weston.ini`。
+### 运行要求
 
-Android TV 或 Google TV 可直接旁加载 [Moonlight Android APK](https://github.com/moonlight-stream/moonlight-android/releases)。ARM 版 fnOS 无需参与这条串流路线。
+- **NAS**需要 x86-64 fnOS、systemd、Python 3.11、飞牛应用网关，以及支持 DRM/KMS 的显卡和空闲的 Linux 虚拟终端。HDMI 会话管理需要 root 权限。
+- **底层组件**需要 Weston、seatd、`dbus-run-session`、`chvt` 和 `fuser`，Moonlight 原版还需要 Xwayland。面板会提示缺少哪些组件。复用已有的 seatd 时，应用账号需要有权访问它的 socket。
+- **下载安装**需要 curl 和 NAS 能访问 GitHub API 及 Release 下载地址。
+
+硬解、HDMI 音频、输出分辨率和刷新率取决于 NAS 的显卡、驱动和电视。排查黑屏或启动失败时，可查看应用数据目录下的 `client/weston.log`，或运行 `journalctl -u moonlight-fnos-client.service`。需要调整 Weston 时，可编辑 `client/weston.ini`。
 
 ## English
 
-Connect an x86-64 fnOS NAS to a TV and start, restart, or stop the Moonlight HDMI session from the fnOS web panel. Weston uses DRM/KMS to send Moonlight video directly from the NAS’s HDMI port to the TV. No Linux desktop environment is required. Install either upstream Moonlight or Moonlight V+, check for stable GitHub releases from the installed edition, and retain pairing and settings when removing the client.
+**Stream PC games to your TV through your fnOS NAS.** If your TV’s Ethernet port, Wi‑Fi, or decoder is the bottleneck, running Moonlight on the NAS lets you use a faster wired connection for higher streaming bitrates and a faster hardware decoder for lower latency.
 
-### Compatibility
+`Gaming PC (Sunshine) → LAN → fnOS NAS (Moonlight receives and decodes) → HDMI → TV`
 
-| Area | Requirements |
-| --- | --- |
-| Host | x86-64 fnOS, systemd, Python 3.11, and the fnOS application gateway |
-| Display | A DRM/KMS GPU, HDMI or DisplayPort connected to the NAS, and a free Linux virtual terminal |
-| HDMI session | Weston, seatd, dbus-run-session, chvt, and fuser. Upstream Moonlight also requires Xwayland |
-| Downloads | curl and network access to GitHub's API and release assets |
+Weston sends the picture directly to the TV through the NAS’s HDMI port. If the TV offers Game Mode on that HDMI input, enabling it can also reduce display input lag.
 
-The first public build is a preview. Startup, hardware decoding, HDMI audio, resolution, and refresh rate depend on the GPU, Linux drivers, Weston, and the display. The panel reports missing host components. Install those components through your host's normal administration process. If your existing seatd service is running, the app's service account needs access to its socket.
+### Install and control from the web panel
 
-### Third-party stores
+A manual setup often meant installing a Linux desktop environment, configuring Moonlight yourself, and using the TV or a terminal to start and stop it. Once the FPK and its system dependencies are in place, the fnOS web panel lets you install **upstream Moonlight** or **Moonlight V+** and **start, restart, or stop** the HDMI session with one click. The app starts Weston as needed. No Linux desktop environment is required.
 
-Add this repository in the application source settings of **FnDepot** or **Moo**, then search for **Moonlight for fnOS**. The source carries the x86-64 preview, which requires root privileges for HDMI session control.
+### Quick start
 
-### Install and use
+1. Install the x86-64 preview FPK through manual installation in the fnOS App Center. You can also add this repository as a source in **FnDepot** or **Moo**, then search for **Moonlight for fnOS**. [FPK downloads and checksums](https://github.com/Lansingd/moonlight-fnos/releases)
+2. Open the app as a fnOS administrator. Choose upstream Moonlight or V+ under **版本管理** (Versions) and click **安装最新版** (Install latest). The web panel uses Chinese labels.
+3. Connect the NAS to the TV over HDMI and select that input. Click **启动** (Start) in the web panel, then pair with the Sunshine PC from the Moonlight screen on your TV.
 
-1. Download `moonlight-fnos-1.2.0-x86.fpk` and its SHA-256 checksum from [Releases](../../releases).
-2. Open the fnOS App Center and install the FPK using manual installation.
-3. As an administrator, open **Moonlight for fnOS** from the desktop. Select an edition under 版本管理 (Versions), then choose 安装最新版 (Install latest). The panel currently uses Chinese.
-4. Connect the TV, choose 启动 (Start), and pair with Sunshine from the TV.
+The panel checks for updates from the installed edition and verifies the download. Uninstalling the Moonlight client preserves pairing and settings.
 
-Each edition uses a separate profile. Installing an update restarts a running session. The app downloads, verifies, and extracts the new release before switching versions. Removing the client preserves its profiles. Back up the app's data before removing the entire FPK.
+### Requirements
 
-For HDMI problems, check `client/weston.log` in the app's data directory and `journalctl -u moonlight-fnos-client.service` on the NAS. You can adjust Weston through `client/weston.ini` in the app's data directory.
+- **NAS** with x86-64 fnOS, systemd, Python 3.11, the fnOS application gateway, a DRM/KMS-capable GPU, and a free Linux virtual terminal. HDMI session management requires root privileges.
+- **System components** include Weston, seatd, `dbus-run-session`, `chvt`, and `fuser`. Upstream Moonlight also requires Xwayland. The panel reports missing components. When reusing an existing seatd service, the app account needs access to its socket.
+- **Downloads** require curl and NAS access to the GitHub API and Release assets.
 
-For an Android TV or Google TV, sideload the [Moonlight Android APK](https://github.com/moonlight-stream/moonlight-android/releases). This setup runs the client directly on the TV.
+Hardware decoding, HDMI audio, resolution, and refresh rate depend on the GPU, its driver, and the TV. If the session fails or the screen stays black, check `client/weston.log` in the app data directory or run `journalctl -u moonlight-fnos-client.service`. Edit `client/weston.ini` to adjust Weston.
 
-### 构建 / Build
+## 构建 / Build
 
-在有飞牛 `fnpack` 的 Linux 主机上运行 / Run on Linux with fnOS `fnpack` installed.
+在装有飞牛 `fnpack` 的 Linux 主机上构建。 / Build on Linux with fnOS `fnpack` installed.
 
 ```sh
 sh build.sh dist
 ```
 
-This project packages an independent fnOS control panel. Its installer downloads the matching AppImage from [Moonlight PC](https://github.com/moonlight-stream/moonlight-qt) or [Moonlight V+](https://github.com/qiin2333/moonlight-qt) and verifies the SHA-256 digest provided by GitHub.
+面板从所选项目下载 Linux AppImage，并校验 SHA-256。
+
+The panel downloads the Linux AppImage from the selected project and verifies its SHA-256 digest. [Moonlight PC](https://github.com/moonlight-stream/moonlight-qt) · [Moonlight V+](https://github.com/qiin2333/moonlight-qt)
