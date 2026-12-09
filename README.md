@@ -2,6 +2,10 @@
 
 [简体中文](#简体中文) · [English](#english)
 
+> **安装前请确认**　当前为预览版，仅支持 x86-64 飞牛 NAS。应用以 `root` 权限运行，在面板启动 Moonlight 时会通过 Weston（DRM/KMS）接管 NAS 的 HDMI 会话。Moo 的 ARM 应用列表不会显示此应用。
+
+> **Before you install**　This preview supports x86-64 fnOS NAS devices only. The app runs as `root` and takes over the NAS HDMI session through Weston (DRM/KMS) when you start Moonlight from the panel. Moo hides this app on ARM devices.
+
 ## 简体中文
 
 **用飞牛 NAS 给电视串流游戏。** 如果电视的网络或解码性能拖慢了串流，就把这两项工作交给 NAS。更快的有线连接可以跑更高的串流码率，更快的硬件解码可以缩短解码延迟。
